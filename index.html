@@ -1,1 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Aminah ❤️ — Ruang Kecil Penuh Cinta</title>
+    <meta name="description" content="Dari sekian banyak nama di dunia, ada satu nama yang selalu punya tempat istimewa: Aminah.">
+    
+    <!-- Google Fonts: Playfair Display (Romantis/Serif) & Plus Jakarta Sans (Modern/Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Latar Belakang Animasi Hati Lembut -->
+    <div id="floating-hearts" class="floating-hearts" aria-hidden="true"></div>
 
+    <!-- Header / Navigasi Atas -->
+    <header class="top-header">
+        <div class="container header-content">
+            <a href="#home" class="brand-logo" data-nav="home">
+                <span class="heart-pulse">❤️</span>
+                <span class="brand-text">Untuk Aminah</span>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="desktop-nav" aria-label="Navigasi Utama">
+                <button class="nav-link active" data-target="home">Home</button>
+                <button class="nav-link" data-target="kategori">Kategori</button>
+                <button class="nav-link" data-target="favorit">
+                    Favorit <span id="fav-badge-desktop" class="badge">0</span>
+                </button>
+                <button class="nav-link" data-target="pesan">Pesan Untukmu</button>
+                <button class="nav-link" data-target="tentang">Tentang</button>
+            </nav>
+
+            <!-- Tombol Mode Malam -->
+            <button id="theme-toggle" class="theme-btn" aria-label="Ganti Mode Terang atau Gelap" title="Ganti Tema">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama Aplikasi -->
+    <main class="main-container container">
+
+        <!-- ================= 1. HALAMAN HOME ================= -->
+        <section id="view-home" class="page-view active">
+            <div class="hero-card glass-card">
+                <div class="hero-ornament">✨ ❤️ ✨</div>
+                <p class="hero-greeting">Hai Aminah, seseorang yang istimewa ❤️</p>
+                <h1 class="hero-title">"Dari sekian banyak nama di dunia, ada satu nama yang selalu punya tempat istimewa: Aminah."</h1>
+                <p class="hero-subtitle">
+                    Ruang kecil ini diciptakan khusus untukmu. Tempat di mana setiap kata dirangkai dengan tulus, 
+                    hanya untuk menemani harimu dan mengingatkanmu betapa berharganya dirimu.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" data-target="pesan">
+                        <span>💌</span> Buka Pesan Untukmu
+                    </button>
+                    <button class="btn btn-outline" data-target="kategori">
+                        <span>📖</span> Jelajahi Tulisan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bagian Kata Hari Ini & Acak Kata -->
+            <div class="daily-section">
+                <div class="section-header-row">
+                    <div>
+                        <span class="section-tag">Pilihan Spesial</span>
+                        <h2 id="daily-heading" class="section-title">Kata Hari Ini Untukmu</h2>
+                    </div>
+                    <button id="btn-random-quote" class="btn btn-secondary btn-sm">
+                        <span>🎲</span> Acak Kata
+                    </button>
+                </div>
+
+                <!-- Kontainer Kartu Kata Hari Ini (Diisi oleh JS) -->
+                <div id="daily-quote-container"></div>
+            </div>
+        </section>
+
+        <!-- ================= 2. HALAMAN KATEGORI ================= -->
+        <section id="view-kategori" class="page-view">
+            <div class="section-header">
+                <h2 class="section-title">Kumpulan Kata Untuk Aminah</h2>
+                <p class="section-desc">Pilih suasana hati atau cari kalimat yang ingin kamu baca hari ini.</p>
+            </div>
+
+            <!-- Kolom Pencarian -->
+            <div class="search-box glass-card">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" placeholder="Cari judul atau kata-kata romantis..." autocomplete="off">
+                <button id="clear-search" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
+            </div>
+
+            <!-- Filter Kategori (Horizontal Scroll di HP) -->
+            <div id="category-chips" class="category-chips" role="tablist">
+                <!-- Tombol kategori akan di-generate otomatis oleh script.js -->
+            </div>
+
+            <!-- Info Jumlah Hasil -->
+            <div class="results-meta">
+                <span id="results-count">Menampilkan semua tulisan</span>
+            </div>
+
+            <!-- Daftar Kartu Tulisan -->
+            <div id="quotes-grid" class="quotes-grid"></div>
+        </section>
+
+        <!-- ================= 3. HALAMAN FAVORIT ================= -->
+        <section id="view-favorit" class="page-view">
+            <div class="section-header">
+                <h2 class="section-title">Tulisan Favorit Aminah ❤️</h2>
+                <p class="section-desc">Kumpulan kalimat yang paling menyentuh hatimu dan kamu simpan di sini.</p>
+            </div>
+
+            <div id="favorites-grid" class="quotes-grid"></div>
+
+            <!-- Tampilan Kosong Jika Belum Ada Favorit -->
+            <div id="empty-favorites" class="empty-state glass-card hidden">
+                <div class="empty-icon">🤍</div>
+                <h3>Belum Ada Tulisan Favorit</h3>
+                <p>Tekan ikon hati pada tulisan yang kamu sukai agar tersimpan manis di halaman ini.</p>
+                <button class="btn btn-primary" data-target="kategori">Cari Tulisan Indah</button>
+            </div>
+        </section>
+
+        <!-- ================= 4. HALAMAN PESAN KHUSUS ================= -->
+        <section id="view-pesan" class="page-view">
+            <div class="section-header text-center">
+                <span class="section-tag">Surat Spesial</span>
+                <h2 class="section-title">Sebuah Pesan Untuk Aminah</h2>
+                <p class="section-desc">Sentuh amplop di bawah ini untuk membuka isi surat yang ditulis khusus untukmu.</p>
+            </div>
+
+            <!-- Wadah Amplop Interaktif -->
+            <div class="envelope-stage">
+                <div id="envelope-wrapper" class="envelope-wrapper">
+                    <div class="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-pocket"></div>
+                        <div class="envelope-letter-preview">
+                            <p>Untuk Aminah ❤️</p>
+                        </div>
+                        <button id="open-envelope-btn" class="wax-seal" aria-label="Buka Amplop Surat">
+                            <span>❤️</span>
+                            <small>Buka</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Isi Surat Cinta Lengkap (Muncul Setelah Amplop Dibuka) -->
+                <article id="love-letter-content" class="love-letter-card glass-card hidden">
+                    <div class="letter-header">
+                        <span class="letter-date">Ditulis dengan sepenuh hati</span>
+                        <h3 class="letter-title">Untuk Aminah, Dari Hati yang Tulus ❤️</h3>
+                        <div class="gold-divider"></div>
+                    </div>
+
+                    <div id="letter-body" class="letter-body">
+                        <!-- Isi surat panjang akan dimuat dari script.js -->
+                    </div>
+
+                    <div class="letter-footer">
+                        <div class="letter-actions">
+                            <button id="copy-letter-btn" class="btn btn-outline btn-sm">
+                                <span>📋</span> Salin Surat
+                            </button>
+                            <button id="share-letter-btn" class="btn btn-primary btn-sm">
+                                <span>💬</span> Bagikan ke WhatsApp
+                            </button>
+                            <button id="close-envelope-btn" class="btn btn-secondary btn-sm">
+                                <span>✉️</span> Lipat Kembali
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= 5. HALAMAN TENTANG ================= -->
+        <section id="view-tentang" class="page-view">
+            <div class="about-card glass-card">
+                <div class="about-icon">🌹</div>
+                <h2 class="section-title">Tentang Ruang Kecil Ini</h2>
+                <p class="about-tagline">"Dari sekian banyak nama di dunia, ada satu nama yang selalu punya tempat istimewa: Aminah."</p>
+                
+                <div class="gold-divider"></div>
+
+                <div class="about-text">
+                    <p>
+                        Website <strong>"Untuk Aminah ❤️"</strong> dibuat sebagai hadiah digital personal yang sederhana namun penuh makna. 
+                        Di tengah hari-hari yang terkadang melelahkan atau sunyi, tempat ini hadir untuk menjadi pengingat bahwa kamu selalu dicintai, 
+                        dihargai, dan didoakan dalam setiap langkahmu.
+                    </p>
+                    <p>
+                        Setiap kategori di dalamnya berisi rangkaian kalimat orisinal—mulai dari ungkapan rindu, puisi lembut, 
+                        janji kesetiaan, hingga pesan pengantar tidur yang menenangkan.
+                    </p>
+                </div>
+
+                <div class="features-mini-grid">
+                    <div class="mini-feature">
+                        <span>✨</span>
+                        <strong>Kata Hari Ini</strong>
+                        <p>Pesan berbeda yang menyambutmu setiap hari.</p>
+                    </div>
+                    <div class="mini-feature">
+                        <span>❤️</span>
+                        <strong>Simpan Favorit</strong>
+                        <p>Tersimpan otomatis di perangkatmu tanpa perlu akun.</p>
+                    </div>
+                    <div class="mini-feature">
+                        <span>🌙</span>
+                        <strong>Mode Malam</strong>
+                        <p>Nyaman dibaca sebelum tidur dengan cahaya lembut.</p>
+                    </div>
+                </div>
+
+                <p class="about-closing">Dibuat khusus hanya untuk satu nama: <strong>Aminah</strong> ❤️</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigasi Bawah Khusus Mobile (< 768px) -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Bawah">
+        <button class="bottom-nav-item active" data-target="home">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </button>
+        <button class="bottom-nav-item" data-target="kategori">
+            <span class="nav-icon">📚</span>
+            <span class="nav-label">Kategori</span>
+        </button>
+        <button class="bottom-nav-item" data-target="favorit">
+            <span class="nav-icon">❤️</span>
+            <span class="nav-label">Favorit</span>
+            <span id="fav-badge-mobile" class="mobile-badge">0</span>
+        </button>
+        <button class="bottom-nav-item" data-target="pesan">
+            <span class="nav-icon">💌</span>
+            <span class="nav-label">Pesan</span>
+        </button>
+        <button class="bottom-nav-item" data-target="tentang">
+            <span class="nav-icon">✨</span>
+            <span class="nav-label">Tentang</span>
+        </button>
+    </nav>
+
+    <!-- Notifikasi Toast (Muncul saat salin / simpan favorit) -->
+    <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- JavaScript Utama -->
+    <script src="script.js"></script>
+</body>
+</html>
